@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ello | Premium Web Design, SaaS & Software Development Agency</title>
+    <meta name="description" content="Ello is a full-stack software agency specializing in premium websites, custom SaaS platforms, and e-commerce solutions. We build software that actually runs your business.">
+    <meta name="keywords" content="web development, software agency, SaaS development, custom platforms, e-commerce, React, Next.js, Node.js">
+    <meta name="author" content="Ello">
+    <meta name="theme-color" content="#00ff88">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Ello | Premium Software & Web Development Agency">
+    <meta property="og:description" content="Full-stack software agency building websites, online stores, and custom platforms. Planned, coded, and shipped by one team.">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+    <meta property="og:url" content="https://ello.dev">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ello | Premium Software Agency">
+    <meta name="twitter:description" content="Full-stack software agency building websites, stores, and custom platforms.">
+    <meta name="twitter:image" content="assets/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/logo/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">e.</div>
+    </div>
+    
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    
+    <!-- Scroll Progress Bar -->
+    <div id="scrollProgress"></div>
+    
+    <!-- Navigation -->
+    <header id="top">
+        <div class="nav-shell">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <div class="logo-mark">e.</div>
+                    <span>Ello</span>
+                </a>
+                
+                <div class="links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+                    <a href="contact.html" class="btn btn-primary">Start Project</a>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="blob-bg">
+                <div class="blob blob-a"></div>
+                <div class="blob blob-b"></div>
+                <div class="blob blob-c"></div>
+            </div>
+            
+            <svg class="fiber-svg" viewBox="0 0 1440 800" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="fiberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" class="stop-a"/>
+                        <stop offset="50%" class="stop-b"/>
+                        <stop offset="100%" class="stop-a"/>
+                    </linearGradient>
+                </defs>
+                <path class="fiber" d="M-100,400 Q360,200 720,400 T1540,400"/>
+                <path class="fiber" d="M-100,300 Q360,500 720,300 T1540,300"/>
+                <path class="fiber" d="M-100,500 Q360,300 720,500 T1540,500"/>
+                <path class="fiber" d="M-100,200 Q360,400 720,200 T1540,200"/>
+                <path class="fiber" d="M-100,600 Q360,400 720,600 T1540,600"/>
+                <path class="fiber" d="M-100,350 Q360,150 720,350 T1540,350"/>
+                <path class="fiber" d="M-100,450 Q360,650 720,450 T1540,450"/>
+                <path class="fiber" d="M-100,250 Q360,450 720,250 T1540,250"/>
+                <circle class="fiber-core" cx="720" cy="400" r="4"/>
+            </svg>
+            
+            <div class="wrap">
+                <div class="hero-center">
+                    <div class="eyebrow">Full-stack software agency</div>
+                    <h1 class="hero-big grad-text">
+                        WE ARE THE <em>WEBSITE</em><br>
+                        DESIGN AGENCY YOU<br>
+                        BETTER KNOW
+                    </h1>
+                    <p class="lead">
+                        Ello designs and builds websites, online stores, and custom platforms — planned, coded, and shipped by one team.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <a href="contact.html" class="btn btn-primary btn-lg">Start Project</a>
+                        <a href="projects.html" class="btn btn-secondary btn-lg">View Work</a>
+                    </div>
+                    
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <span class="trust-icon">⭐</span>
+                            <span>5.0 Rated by clients</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">⚡</span>
+                            <span>6+ Projects Delivered</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🚀</span>
+                            <span>95% Client Satisfaction</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🔒</span>
+                            <span>Lifetime Support</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-meta">
+                        <div>
+                            <b>10–20</b>
+                            <span>Day launch window</span>
+                        </div>
+                        <div>
+                            <b>6+</b>
+                            <span>Brands shipped</span>
+                        </div>
+                        <div>
+                            <b>24/7</b>
+                            <span>WhatsApp support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Trusted Brands -->
+        <section class="brands-section">
+            <div class="wrap">
+                <div class="trust-bar">
+                    <div class="trust-row">
+                        <div class="trust-label">Trusted by growing brands</div>
+                        <div class="marquee">
+                            <div class="marquee-track">
+                                <div class="trust-logos">
+                                    <span>Northline Retail</span>
+                                    <span>Aurelle Skin</span>
+                                    <span>KappCore</span>
+                                    <span>Lumea Studio</span>
+                                    <span>ScrubyHub</span>
+                                    <span>Meridian Homes</span>
+                                </div>
+                                <div class="trust-logos">
+                                    <span>Northline Retail</span>
+                                    <span>Aurelle Skin</span>
+                                    <span>KappCore</span>
+                                    <span>Lumea Studio</span>
+                                    <span>ScrubyHub</span>
+                                    <span>Meridian Homes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Numbers / Social Proof -->
+        <section class="numbers-section">
+            <div class="wrap">
+                <div class="numbers-grid">
+                    <div class="number-card">
+                        <div class="number">100+</div>
+                        <div class="number-label">Meetings</div>
+                    </div>
+                    <div class="number-card">
+                        <div class="number">6+</div>
+                        <div class="number-label">Projects</div>
+                    </div>
+                    <div class="number-card">
+                        <div class="number">24/7</div>
+                        <div class="number-label">Support</div>
+                    </div>
+                    <div class="number-card">
+                        <div class="number">99%</div>
+                        <div class="number-label">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Flagship Service -->
+        <section id="services" class="flagship-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Flagship service</div>
+                    <h2>Custom platforms, built to actually run your business</h2>
+                    <p>Not just a marketing site — a working system with auth, payments, and an admin dashboard so you can manage the business, not just the pages.</p>
+                </div>
+                
+                <div class="flagship">
+                    <div>
+                        <h3>Full-stack SaaS & web platforms</h3>
+                        <ul>
+                            <li>React, Next.js, and Node — assembled into one product</li>
+                            <li>Custom admin dashboard: services, leads, orders, and payments in one place</li>
+                            <li>JWT + Google login, role-based access for your team</li>
+                            <li>Stripe, PayPal, and local gateways (JazzCash, EasyPaisa) wired in</li>
+                            <li>MongoDB-backed content you can edit without touching code</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">Get a quote</a>
+                    </div>
+                    
+                    <div class="signature">
+                        <div class="term-bar">
+                            <div class="term-dot" style="background:#ff5f57;"></div>
+                            <div class="term-dot" style="background:#febc2e;"></div>
+                            <div class="term-dot" style="background:#28c840;"></div>
+                            <span>build.ts</span>
+                            <span style="margin-left:auto;">● live in prod</span>
+                        </div>
+                        <div class="term-body">
+                            <span class="c1">// initializing platform...</span><br>
+                            <span class="c2">const</span> platform = <span class="c2">await</span> build({<br>
+                            &nbsp;&nbsp;auth: <span class="c2">"jwt"</span>,<br>
+                            &nbsp;&nbsp;payments: [<span class="c2">"stripe"</span>, <span class="c2">"paypal"</span>],<br>
+                            &nbsp;&nbsp;admin: <span class="c2">true</span>,<br>
+                            &nbsp;&nbsp;database: <span class="c2">"mongodb"</span><br>
+                            });<br><br>
+                            <span class="c1">// ✓ deployed successfully</span><span class="cursor"></span>
+                        </div>
+                        <div class="preview-strip">
+                            <div class="preview-card">
+                                <div class="preview-swatch"></div>
+                                <div class="preview-bars">
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="status-pill">● LIVE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Core Services -->
+        <section class="core-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">What we offer</div>
+                    <h2>Our three main services</h2>
+                    <p>Everything else we do rolls up into one of these three — pick a lane or combine all three into a full build.</p>
+                </div>
+                
+                <div class="core-services">
+                    <div class="core-card core-green">
+                        <div class="icon">🌐</div>
+                        <h3>Website Development</h3>
+                        <p>Custom websites built with modern tech. Fast, secure, and designed to convert visitors into customers.</p>
+                        <ul>
+                            <li>React & Next.js</li>
+                            <li>Responsive design</li>
+                            <li>SEO optimized</li>
+                            <li>CMS integration</li>
+                        </ul>
+                        <a href="services.html" class="core-link">Learn more →</a>
+                    </div>
+                    
+                    <div class="core-card core-black">
+                        <div class="icon">🛒</div>
+                        <h3>E-commerce & Shopify</h3>
+                        <p>Online stores that sell. From Shopify setups to custom e-commerce platforms with advanced features.</p>
+                        <ul>
+                            <li>Shopify development</li>
+                            <li>Payment gateways</li>
+                            <li>Inventory management</li>
+                            <li>Conversion optimization</li>
+                        </ul>
+                        <a href="services.html" class="core-link">Learn more →</a>
+                    </div>
+                    
+                    <div class="core-card core-white">
+                        <div class="icon">⚙️</div>
+                        <h3>Custom SaaS Platforms</h3>
+                        <p>Full-stack software built to run your business. Admin dashboards, user management, and scalable architecture.</p>
+                        <ul>
+                            <li>User authentication</li>
+                            <li>Admin dashboards</li>
+                            <li>API development</li>
+                            <li>Cloud deployment</li>
+                        </ul>
+                        <a href="services.html" class="core-link">Learn more →</a>
+                    </div>
+                </div>
+                
+                <div class="section-cta">
+                    <a href="services.html" class="btn btn-ghost">Explore All Services →</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Process -->
+        <section id="process" class="process-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">How it works</div>
+                    <h2>Four steps, start to launch</h2>
+                    <p>You stay involved at every stage — no black box, no surprise invoice at the end.</p>
+                </div>
+                
+                <div class="process-list">
+                    <div class="process-item">
+                        <div class="process-num">01</div>
+                        <h3>Discovery & Planning</h3>
+                        <p>We learn your business, goals, and users. Then we map out the scope, timeline, and tech stack — so there are no surprises later.</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-num">02</div>
+                        <h3>Design & Prototyping</h3>
+                        <p>We design the UI/UX in Figma, iterate with your feedback, and build clickable prototypes so you can see the product before we code it.</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-num">03</div>
+                        <h3>Development & Testing</h3>
+                        <p>We build with clean, maintainable code. You get weekly demos, access to staging, and full transparency into progress.</p>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-num">04</div>
+                        <h3>Launch & Support</h3>
+                        <p>We deploy to production, train your team, and provide ongoing support. Your success doesn't end at launch — it starts there.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Portfolio -->
+        <section id="portfolio" class="portfolio-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Selected work</div>
+                    <h2>Projects across six industries</h2>
+                    <p>A sample of the platforms and storefronts we've shipped for clients.</p>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <div class="pf-card">
+                        <div class="pf-thumb">
+                            <img src="assets/images/projects/northline.jpg" alt="Northline Retail project" loading="lazy">
+                            <span>E-commerce</span>
+                        </div>
+                        <div class="pf-body">
+                            <h3>Northline Retail</h3>
+                            <p>Custom e-commerce platform with advanced inventory management and multi-vendor support.</p>
+                            <div class="pf-tech">
+                                <span>Next.js</span>
+                                <span>Node.js</span>
+                                <span>MongoDB</span>
+                            </div>
+                            <div class="pf-results">
+                                <div class="result-item">
+                                    <span class="result-value">+180%</span>
+                                    <span class="result-label">Sales</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-value">2.1s</span>
+                                    <span class="result-label">Load time</span>
+                                </div>
+                            </div>
+                            <a href="projects.html#northline" class="pf-link">View Case Study →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="pf-card">
+                        <div class="pf-thumb">
+                            <img src="assets/images/projects/aurelle.jpg" alt="Aurelle Skin project" loading="lazy">
+                            <span>Shopify</span>
+                        </div>
+                        <div class="pf-body">
+                            <h3>Aurelle Skin</h3>
+                            <p>Shopify store with custom theme, subscription model, and integrated loyalty program.</p>
+                            <div class="pf-tech">
+                                <span>Shopify</span>
+                                <span>Liquid</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="pf-results">
+                                <div class="result-item">
+                                    <span class="result-value">+240%</span>
+                                    <span class="result-label">Conversions</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-value">45%</span>
+                                    <span class="result-label">Repeat buyers</span>
+                                </div>
+                            </div>
+                            <a href="projects.html#aurelle" class="pf-link">View Case Study →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="pf-card">
+                        <div class="pf-thumb">
+                            <img src="assets/images/projects/kappcore.jpg" alt="KappCore project" loading="lazy">
+                            <span>SaaS Platform</span>
+                        </div>
+                        <div class="pf-body">
+                            <h3>KappCore</h3>
+                            <p>Full-stack SaaS platform with user management, billing, and real-time analytics dashboard.</p>
+                            <div class="pf-tech">
+                                <span>React</span>
+                                <span>Express</span>
+                                <span>PostgreSQL</span>
+                            </div>
+                            <div class="pf-results">
+                                <div class="result-item">
+                                    <span class="result-value">500+</span>
+                                    <span class="result-label">Active users</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-value">99.9%</span>
+                                    <span class="result-label">Uptime</span>
+                                </div>
+                            </div>
+                            <a href="projects.html#kappcore" class="pf-link">View Case Study →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-cta">
+                    <a href="projects.html" class="btn btn-ghost">View All Projects →</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pricing -->
+        <section id="pricing" class="pricing-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Pricing</div>
+                    <h2>Plans that scale with what you need</h2>
+                    <p>One-time builds or an ongoing subscription for maintenance and growth — invoiced clearly, no hidden fees.</p>
+                </div>
+                
+                <div class="grid-pricing">
+                    <div class="price-card">
+                        <h3>Starter</h3>
+                        <div class="amount">PKR 50K<span>/project</span></div>
+                        <p>Perfect for small businesses needing a professional online presence.</p>
+                        <ul>
+                            <li>5-page website</li>
+                            <li>Responsive design</li>
+                            <li>Contact form</li>
+                            <li>Basic SEO</li>
+                            <li>2-week delivery</li>
+                            <li>2 revisions</li>
+                            <li>1 month hosting</li>
+                            <li>Email support</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-ghost btn-block">Get Started</a>
+                    </div>
+                    
+                    <div class="price-card featured">
+                        <div class="tag">Most Popular</div>
+                        <h3>Professional</h3>
+                        <div class="amount">PKR 150K<span>/project</span></div>
+                        <p>For growing businesses that need advanced features and scalability.</p>
+                        <ul>
+                            <li>10-page website or e-commerce</li>
+                            <li>Custom design & animations</li>
+                            <li>CMS integration</li>
+                            <li>Advanced SEO</li>
+                            <li>3-week delivery</li>
+                            <li>5 revisions</li>
+                            <li>3 months hosting</li>
+                            <li>Priority support</li>
+                            <li>Analytics setup</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary btn-block">Get Started</a>
+                    </div>
+                    
+                    <div class="price-card">
+                        <h3>Enterprise</h3>
+                        <div class="amount">Custom<span></span></div>
+                        <p>Full-stack platforms, SaaS products, and complex custom solutions.</p>
+                        <ul>
+                            <li>Unlimited pages</li>
+                            <li>Custom SaaS development</li>
+                            <li>Admin dashboard</li>
+                            <li>API development</li>
+                            <li>4-8 week delivery</li>
+                            <li>Unlimited revisions</li>
+                            <li>12 months hosting</li>
+                            <li>24/7 support</li>
+                            <li>Dedicated team</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-ghost btn-block">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Testimonials</div>
+                    <h2>What clients say after launch</h2>
+                </div>
+                
+                <div class="test-marquee">
+                    <div class="marquee-track test-track">
+                        <div class="test-card">
+                            <p class="quote">"Ello delivered exactly what we needed — a fast, modern website that actually converts. The team was responsive, professional, and the final product exceeded our expectations."</p>
+                            <div class="test-who">
+                                <img src="assets/images/avatars/client1.jpg" alt="Client" class="avatar-img" loading="lazy">
+                                <div>
+                                    <b>Ahmed Khan</b>
+                                    <span>CEO, Northline Retail</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="test-card">
+                            <p class="quote">"Working with Ello was seamless. They understood our vision from day one and built a Shopify store that's not just beautiful, but drives real sales. Highly recommend."</p>
+                            <div class="test-who">
+                                <img src="assets/images/avatars/client2.jpg" alt="Client" class="avatar-img" loading="lazy">
+                                <div>
+                                    <b>Sarah Ali</b>
+                                    <span>Founder, Aurelle Skin</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="test-card">
+                            <p class="quote">"The custom platform Ello built for us handles everything — user management, billing, analytics. It's rock-solid and scales perfectly as we grow. Worth every rupee."</p>
+                            <div class="test-who">
+                                <img src="assets/images/avatars/client3.jpg" alt="Client" class="avatar-img" loading="lazy">
+                                <div>
+                                    <b>Usman Malik</b>
+                                    <span>CTO, KappCore</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="test-card">
+                            <p class="quote">"Professional, transparent, and incredibly skilled. Ello delivered our project on time and on budget. The ongoing support has been exceptional."</p>
+                            <div class="test-who">
+                                <img src="assets/images/avatars/client4.jpg" alt="Client" class="avatar-img" loading="lazy">
+                                <div>
+                                    <b>Fatima Hassan</b>
+                                    <span>Director, Lumea Studio</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Duplicate for infinite scroll -->
+                        <div class="test-card">
+                            <p class="quote">"Ello delivered exactly what we needed — a fast, modern website that actually converts. The team was responsive, professional, and the final product exceeded our expectations."</p>
+                            <div class="test-who">
+                                <img src="assets/images/avatars/client1.jpg" alt="Client" class="avatar-img" loading="lazy">
+                                <div>
+                                    <b>Ahmed Khan</b>
+                                    <span>CEO, Northline Retail</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="test-card">
+                            <p class="quote">"Working with Ello was seamless. They understood our vision from day one and built a Shopify store that's not just beautiful, but drives real sales. Highly recommend."</p>
+                            <div class="test-who">
+                                <img src="assets/images/avatars/client2.jpg" alt="Client" class="avatar-img" loading="lazy">
+                                <div>
+                                    <b>Sarah Ali</b>
+                                    <span>Founder, Aurelle Skin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section id="faq" class="faq-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">FAQs</div>
+                    <h2>Questions we hear a lot</h2>
+                </div>
+                
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            How long does a typical project take?
+                            <span class="plus">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>Most projects launch in 10–20 days. Simple websites take 1–2 weeks, e-commerce stores 2–3 weeks, and custom platforms 4–8 weeks depending on complexity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            What technologies do you use?
+                            <span class="plus">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>We work with React, Next.js, Node.js, MongoDB, PostgreSQL, Shopify, and modern cloud platforms. We choose the best stack for your specific needs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            Do you provide ongoing support?
+                            <span class="plus">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>Yes. We offer maintenance plans that include hosting, updates, security patches, and 24/7 WhatsApp support. We're here for the long term.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            Can you work with existing websites?
+                            <span class="plus">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>Absolutely. We can redesign, rebuild, or add features to your existing site. We'll audit your current setup and recommend the best path forward.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            What's your pricing structure?
+                            <span class="plus">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p>We offer fixed-price projects and monthly retainers. You'll get a clear quote upfront with no hidden fees. Payment is split into milestones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact -->
+        <section id="contact" class="contact-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Get in touch</div>
+                    <h2>Tell us about your project</h2>
+                    <p>Fill out the form and we'll reply within a few hours — usually sooner over WhatsApp.</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-info-item">
+                            <div class="ic">📍</div>
+                            <div>
+                                <b>Location</b>
+                                <span>Lahore, Pakistan</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="ic">📞</div>
+                            <div>
+                                <b>Phone</b>
+                                <span>+92 300 1234567</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="ic">📧</div>
+                            <div>
+                                <b>Email</b>
+                                <span>hello@ello.dev</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="ic">💬</div>
+                            <div>
+                                <b>WhatsApp</b>
+                                <span>Chat with the team directly</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="ic">🕒</div>
+                            <div>
+                                <b>Working hours</b>
+                                <span>Mon–Sat · 10:00 AM – 7:00 PM PKT</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name">Your name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="business">Business name</label>
+                                <input type="text" id="business" name="business">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone / WhatsApp *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="service">Service</label>
+                                <select id="service" name="service">
+                                    <option value="">Select a service</option>
+                                    <option value="website">Website Development</option>
+                                    <option value="ecommerce">Ecommerce / Shopify</option>
+                                    <option value="saas">Custom SaaS Platform</option>
+                                    <option value="design">UI/UX Design</option>
+                                    <option value="seo">SEO & Growth</option>
+                                    <option value="maintenance">Website Maintenance</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="budget">Budget range</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Select a range</option>
+                                    <option value="under50">Under PKR 50,000</option>
+                                    <option value="50-150">PKR 50,000 – 150,000</option>
+                                    <option value="150-400">PKR 150,000 – 400,000</option>
+                                    <option value="above400">Above PKR 400,000</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label for="details">Project details</label>
+                            <textarea id="details" name="details" rows="5"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+                        
+                        <div class="form-success" id="formSuccess">
+                            <div class="ic-big">✅</div>
+                            <h3>Message sent</h3>
+                            <p>Thanks — we'll get back to you shortly.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Band -->
+        <section class="cta-section">
+            <div class="wrap">
+                <div class="cta-band">
+                    <h2>Ready to build something real?</h2>
+                    <p>Tell us what you're building — we'll tell you what it takes to ship it.</p>
+                    <a href="contact.html" class="btn btn-primary btn-lg">Start your project</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="index.html" class="logo">
+                        <div class="logo-mark">e.</div>
+                        <span>Ello</span>
+                    </a>
+                    <p class="foot-desc">We build for businesses that are serious about growth — websites, stores, and the software behind them.</p>
+                </div>
+                
+                <div>
+                    <h4>Quick links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#website">Website Development</a></li>
+                        <li><a href="services.html#ecommerce">Ecommerce & Shopify</a></li>
+                        <li><a href="services.html#saas">Custom SaaS Platforms</a></li>
+                        <li><a href="services.html#seo">SEO & Growth</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Newsletter</h4>
+                    <p class="foot-desc">Get updates on new projects and tech insights.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                    
+                    <h4>Follow us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.374 0 0 5.373 0 12 0 17.302 3.438 21.8 8.207 23.387c.599.111.793-.261.793-.577v-2.234c-3.338-.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Behance">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.271.768-2.488 2.219zm-9.574 6.988h-6.466v-14.969h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.063-3.207 8.063zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="foot-bottom">
+                <span>© 2026 Ello. All rights reserved.</span>
+                <div class="legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="refund.html">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/923001234567" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+    
+    <!-- Back to Top -->
+    <button id="backTop" aria-label="Back to top">↑</button>
+    
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
