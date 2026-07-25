@@ -3,295 +3,400 @@ const root = document.documentElement;
 const themeBtn = document.getElementById("themeToggle");
 
 function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    themeBtn.textContent = theme === "light" ? "☀️" : "🌙";
-    localStorage.setItem("ello-theme", theme);
+  root.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "light" ? "☀️" : "";
+  localStorage.setItem("ello-theme", theme);
 }
 
 // Load saved theme
 const savedTheme = localStorage.getItem("ello-theme");
-
 if (savedTheme) {
-    setTheme(savedTheme);
+  setTheme(savedTheme);
 } else {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setTheme(prefersDark ? "dark" : "light");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(prefersDark ? "dark" : "light");
 }
 
 themeBtn.addEventListener("click", () => {
-    const current = root.getAttribute("data-theme");
-    setTheme(current === "dark" ? "light" : "dark");
+  const current = root.getAttribute("data-theme");
+  setTheme(current === "dark" ? "light" : "dark");
 });
 
-  // ---------- MOBILE MENU ----------
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+// ---------- MOBILE MENU ----------
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
 
-  // ---------- TYPED CODE SIGNATURE ----------
-  const codeLines = [
-    { t: 'const ', c: 'c1' }, { t: 'agency', c: '' }, { t: ' = ', c: 'c1' }, { t: 'build', c: 'c2' }, { t: '(app);\n', c: '' },
-    { t: 'agency', c: '' }, { t: '.deploy(', c: 'c1' }, { t: '"vercel"', c: 'c2' }, { t: ');\n', c: 'c1' },
-    { t: '// idea → product, in weeks\n', c: 'c1' },
-    { t: 'status', c: '' }, { t: ' = ', c: 'c1' }, { t: '"shipped"', c: 'c2' }, { t: ';', c: '' }
-  ];
-  const typedEl = document.getElementById('typedCode');
+if (menuToggle && mobileMenu) {
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+    });
+  });
+}
+
+// ---------- TYPED CODE SIGNATURE ----------
+const codeLines = [
+  { t: 'const ', c: 'c1' }, { t: 'agency', c: '' }, { t: ' = ', c: 'c1' }, { t: 'build', c: 'c2' }, { t: '(app);\n', c: '' },
+  { t: 'agency', c: '' }, { t: '.deploy(', c: 'c1' }, { t: '"vercel"', c: 'c2' }, { t: ');\n', c: 'c1' },
+  { t: '// idea → product, in weeks\n', c: 'c1' },
+  { t: 'status', c: '' }, { t: ' = ', c: 'c1' }, { t: '"shipped"', c: 'c2' }, { t: ';', c: '' }
+];
+
+const typedEl = document.getElementById('typedCode');
+
+if (typedEl) {
   let li = 0, ci = 0, buffer = '';
-  function typeStep(){
-    if(li >= codeLines.length){
+
+  function typeStep() {
+    if (li >= codeLines.length) {
       typedEl.innerHTML = buffer + '<span class="cursor"></span>';
       return;
     }
+
     const seg = codeLines[li];
-    if(ci === 0) buffer += `<span class="${seg.c}">`;
+    if (ci === 0) buffer += `<span class="${seg.c}">`;
     ci++;
+
     const partial = seg.t.slice(0, ci);
-    typedEl.innerHTML = buffer + partial.replace(/\n/g,'<br>') + '</span><span class="cursor"></span>';
-    if(ci >= seg.t.length){
-      buffer += seg.t.replace(/\n/g,'<br>') + '</span>';
-      li++; ci = 0;
+    typedEl.innerHTML = buffer + partial.replace(/\n/g, '<br>') + '</span><span class="cursor"></span>';
+
+    if (ci >= seg.t.length) {
+      buffer += seg.t.replace(/\n/g, '<br>') + '</span>';
+      li++;
+      ci = 0;
       setTimeout(typeStep, 60);
     } else {
       setTimeout(typeStep, 22);
     }
   }
-  typeStep();
 
-  // ---------- DATA ----------
-  const coreServices = [
-    ['green','🌐','Website Design & Development','Custom-coded, fast, and built to convert — no bloated page builders.',['Business & landing sites','React / Next.js builds','SEO-ready structure']],
-    ['black','🛒','Ecommerce & SaaS Platforms','Full stores and custom platforms with auth, payments, and dashboards baked in.',['Shopify & custom stores','Admin dashboards','Payment gateway setup']],
-    ['white','📈','Growth & Maintenance','SEO, ongoing updates, and monitoring so the site keeps performing after launch.',['Technical SEO','Uptime & backups','Content & analytics']],
-  ];
-  const coreGrid = document.getElementById('coreServicesGrid');
-  coreServices.forEach(([theme,icon,title,desc,items]) => {
+  typeStep();
+}
+
+// ---------- DATA ----------
+const coreServices = [
+  ['green', '🌐', 'Website Development', 'Custom websites built with modern tech. Fast, secure, and designed to convert visitors into customers.', ['React & Next.js', 'Responsive design', 'SEO optimized', 'CMS integration']],
+  ['black', '🛒', 'E-commerce & Shopify', 'Online stores that sell. From Shopify setups to custom e-commerce platforms with advanced features.', ['Shopify development', 'Payment gateways', 'Inventory management', 'Conversion optimization']],
+  ['white', '⚙️', 'Custom SaaS Platforms', 'Full-stack software built to run your business. Admin dashboards, user management, and scalable architecture.', ['User authentication', 'Admin dashboards', 'API development', 'Cloud deployment']]
+];
+
+const coreGrid = document.getElementById('coreServicesGrid');
+
+if (coreGrid) {
+  coreServices.forEach(([theme, icon, title, desc, items]) => {
     coreGrid.insertAdjacentHTML('beforeend', `
       <div class="core-card core-${theme} reveal">
         <div class="icon">${icon}</div>
         <h3>${title}</h3>
         <p>${desc}</p>
         <ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>
-        <a href="#contact" class="core-link">Learn more →</a>
-      </div>`);
+        <a href="services.html" class="core-link">Learn more →</a>
+      </div>
+    `);
   });
+}
 
-  const steps = [
-    ['Share your requirements','Tell us about your business, goals, and what the site or platform needs to do.'],
-    ['We design & build','Our team designs the interface and builds the backend against your requirements.'],
-    ['Review & refine','You review a staging link, request changes, and we refine until it is right.'],
-    ['Launch & support','We handle domain, hosting, and deployment — then stay on for maintenance.'],
-  ];
-  const processList = document.getElementById('processList');
-  steps.forEach(([title,desc], i) => {
+// ---------- PROCESS STEPS ----------
+const steps = [
+  ['Discovery & Planning', 'We learn your business, goals, and users. Then we map out the scope, timeline, and tech stack — so there are no surprises later.'],
+  ['Design & Prototyping', 'We design the UI/UX in Figma, iterate with your feedback, and build clickable prototypes so you can see the product before we code it.'],
+  ['Development & Testing', 'We build with clean, maintainable code. You get weekly demos, access to staging, and full transparency into progress.'],
+  ['Launch & Support', 'We deploy to production, train your team, and provide ongoing support. Your success doesn\'t end at launch — it starts there.']
+];
+
+const processList = document.getElementById('processList');
+
+if (processList) {
+  steps.forEach(([title, desc], i) => {
     processList.insertAdjacentHTML('beforeend', `
       <div class="process-item reveal">
-        <div class="process-num">0${i+1}</div>
-        <div><h3>${title}</h3><p>${desc}</p></div>
-      </div>`);
+        <div class="process-num">0${i + 1}</div>
+        <div>
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        </div>
+      </div>
+    `);
   });
+}
 
-  const portfolio = [
-    ['Business','Northline Retail','Corporate site + lead pipeline'],
-    ['Ecommerce','Aurelle Skin','Shopify store, custom theme'],
-    ['Healthcare','Clarity Dental','Booking system + patient portal'],
-    ['Education','Bright Path Academy','Course platform + enrollment'],
-    ['Real Estate','Meridian Homes','Listings site + map search'],
-    ['Finance','Ledger & Co.','Client dashboard + invoicing'],
-  ];
-  const pfGrid = document.getElementById('portfolioGrid');
-  portfolio.forEach(([cat,name,desc]) => {
+// ---------- PORTFOLIO ----------
+const portfolio = [
+  ['E-commerce', 'Northline Retail', 'Custom e-commerce platform with advanced inventory management and multi-vendor support.', 'Next.js', 'Node.js', 'MongoDB', '+180%', 'Sales', '2.1s', 'Load time'],
+  ['Shopify', 'Aurelle Skin', 'Shopify store with custom theme, subscription model, and integrated loyalty program.', 'Shopify', 'Liquid', 'JavaScript', '+240%', 'Conversions', '45%', 'Repeat buyers'],
+  ['SaaS Platform', 'KappCore', 'Full-stack SaaS platform with user management, billing, and real-time analytics dashboard.', 'React', 'Express', 'PostgreSQL', '500+', 'Active users', '99.9%', 'Uptime']
+];
+
+const pfGrid = document.getElementById('portfolioGrid');
+
+if (pfGrid) {
+  portfolio.forEach(([cat, name, desc, tech1, tech2, tech3, val1, label1, val2, label2]) => {
     pfGrid.insertAdjacentHTML('beforeend', `
       <div class="pf-card reveal">
-        <div class="pf-thumb"><span>${cat}</span></div>
-        <div class="pf-body"><h3>${name}</h3><p>${desc}</p></div>
-      </div>`);
+        <div class="pf-thumb">
+          <span>${cat}</span>
+        </div>
+        <div class="pf-body">
+          <h3>${name}</h3>
+          <p>${desc}</p>
+          <div class="pf-tech">
+            <span>${tech1}</span>
+            <span>${tech2}</span>
+            <span>${tech3}</span>
+          </div>
+          <div class="pf-results">
+            <div class="result-item">
+              <span class="result-value">${val1}</span>
+              <span class="result-label">${label1}</span>
+            </div>
+            <div class="result-item">
+              <span class="result-value">${val2}</span>
+              <span class="result-label">${label2}</span>
+            </div>
+          </div>
+          <a href="projects.html" class="pf-link">View Case Study →</a>
+        </div>
+      </div>
+    `);
   });
+}
 
-  const plans = [
-    ['Starter','From PKR 60,000','one-time', false, ['5-page business website','Mobile-responsive design','Contact & inquiry forms','Basic SEO setup','2 rounds of revisions']],
-    ['Growth','From PKR 180,000','one-time', true, ['Everything in Starter','Ecommerce or booking system','Payment gateway integration','Admin dashboard access','30 days post-launch support']],
-    ['Platform','Custom quote','project', false, ['Custom SaaS or CRM/ERP build','JWT + Google authentication','API development & integrations','Ongoing maintenance plan','Dedicated project lead']],
-  ];
-  const priceGrid = document.getElementById('pricingGrid');
-  plans.forEach(([name,price,unit,featured,items]) => {
+// ---------- PRICING PLANS ----------
+const plans = [
+  ['Starter', 'PKR 12,000', '/project', false, ['5-page website', 'Responsive design', 'Contact form', 'Basic SEO', '1-week delivery', '1 revision', '1 month hosting', 'Email support']],
+  ['Growth', 'PKR 25,000', '/project', true, ['10-page website or e-commerce', 'Custom design & animations', 'CMS integration', 'Advanced SEO', '2-week delivery', '2 revisions', '3 months hosting', 'Priority support', 'Analytics setup']],
+  ['Premium', 'PKR 35,000', '/project', false, ['Unlimited pages', 'Premium custom design', 'Custom animations', 'Full SEO & speed optimization', '3-week delivery', 'Unlimited revisions', '6 months hosting', '24/7 support', 'E-commerce ready']]
+];
+
+const priceGrid = document.getElementById('pricingGrid');
+
+if (priceGrid) {
+  plans.forEach(([name, price, unit, featured, items]) => {
     priceGrid.insertAdjacentHTML('beforeend', `
-      <div class="price-card reveal ${featured ? 'featured':''}">
-        ${featured ? '<div class="tag">Most popular</div>' : '<div class="tag" style="opacity:.6;">&nbsp;</div>'}
+      <div class="price-card reveal ${featured ? 'featured' : ''}">
+        ${featured ? '<div class="tag">Most Popular</div>' : ''}
         <h3>${name}</h3>
-        <div class="amount">${price}<span> / ${unit}</span></div>
+        <div class="amount">${price}<span>${unit}</span></div>
         <ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>
-        <a href="#contact" class="btn ${featured ? 'btn-primary':'btn-ghost'} btn-block">Get started</a>
-      </div>`);
+        <a href="contact.html" class="btn ${featured ? 'btn-primary' : 'btn-ghost'} btn-block">Get Started</a>
+      </div>
+    `);
   });
+}
 
-  const testimonials = [
-    ['Ello delivered our storefront in nine days flat. Checkout worked perfectly and orders started coming in the first week.','Farah R.','Ecommerce Founder',12],
-    ['The admin dashboard changed how we run the business — we manage bookings and leads ourselves now.','Hamza A.','Clinic Owner',33],
-    ['Clear process, no surprises. They explained every technical decision in plain language.','Sana T.','Agency Director',47],
-    ['Our new site paid for itself within the first month — leads doubled almost overnight.','Bilal K.','Retail Owner',15],
-    ['They understood the brand instantly. Everything from copy to color felt right the first draft.','Ayesha M.','Founder, Aurelle',5],
-    ['Support after launch has been fantastic — every request gets handled within a day.','Usman T.','Operations Lead',22],
-  ];
-  const testGrid = document.getElementById('testGrid');
-  function renderTestCard([quote,name,role,imgId]){
+// ---------- TESTIMONIALS ----------
+const testimonials = [
+  ['Ello delivered exactly what we needed — a fast, modern website that actually converts. The team was responsive, professional, and the final product exceeded our expectations.', 'Ahmed Khan', 'CEO, Northline Retail', 12],
+  ['Working with Ello was seamless. They understood our vision from day one and built a Shopify store that\'s not just beautiful, but drives real sales. Highly recommend.', 'Sarah Ali', 'Founder, Aurelle Skin', 33],
+  ['The custom platform Ello built for us handles everything — user management, billing, analytics. It\'s rock-solid and scales perfectly as we grow. Worth every rupee.', 'Usman Malik', 'CTO, KappCore', 47],
+  ['Professional, transparent, and incredibly skilled. Ello delivered our project on time and on budget. The ongoing support has been exceptional.', 'Fatima Hassan', 'Director, Lumea Studio', 22]
+];
+
+const testGrid = document.getElementById('testGrid');
+
+if (testGrid) {
+  function renderTestCard([quote, name, role, imgId]) {
     return `
       <div class="test-card">
         <p class="quote">"${quote}"</p>
         <div class="test-who">
           <img class="avatar-img" src="https://i.pravatar.cc/72?img=${imgId}" alt="${name}" loading="lazy">
-          <div><b>${name}</b><span>${role}</span></div>
+          <div>
+            <b>${name}</b>
+            <span>${role}</span>
+          </div>
         </div>
-      </div>`;
+      </div>
+    `;
   }
-  // render twice back-to-back for a seamless infinite loop
+
+  // Render twice for infinite loop
   testimonials.concat(testimonials).forEach(t => {
     testGrid.insertAdjacentHTML('beforeend', renderTestCard(t));
   });
+}
 
-  const faqs = [
-    ['How long does a typical build take?','Most business websites launch in 10–15 days. Ecommerce stores and custom platforms typically take 3–6 weeks depending on scope.'],
-    ['Do you provide hosting and domains?','Yes — we can set up and manage hosting on Vercel or Render, plus domain configuration, or work with hosting you already have.'],
-    ['Can I make changes after the site is live?','Yes. Our maintenance plans cover ongoing edits, and the admin dashboard lets you update most content yourself.'],
-    ['What payment methods do you accept?','Stripe, PayPal, bank transfer, and local options including JazzCash and EasyPaisa.'],
-    ['Do I need to provide content and images?','Not necessarily — we can write copy and source stock imagery, or work entirely from what you provide.'],
-    ['How many revision rounds are included?','Two rounds are included in every plan; additional rounds can be added if needed.'],
-  ];
-  const faqList = document.getElementById('faqList');
-  faqs.forEach(([q,a], i) => {
+// ---------- FAQ ----------
+const faqs = [
+  ['How long does a typical project take?', 'Most projects launch in 10–20 days. Simple websites take 1–2 weeks, e-commerce stores 2–3 weeks, and custom platforms 4–8 weeks depending on complexity.'],
+  ['What technologies do you use?', 'We work with React, Next.js, Node.js, MongoDB, PostgreSQL, Shopify, and modern cloud platforms. We choose the best stack for your specific needs.'],
+  ['Do you provide ongoing support?', 'Yes. We offer maintenance plans that include hosting, updates, security patches, and 24/7 WhatsApp support. We\'re here for the long term.'],
+  ['Can you work with existing websites?', 'Absolutely. We can redesign, rebuild, or add features to your existing site. We\'ll audit your current setup and recommend the best path forward.'],
+  ['What\'s your pricing structure?', 'We offer fixed-price projects and monthly retainers. You\'ll get a clear quote upfront with no hidden fees. Payment is split into milestones.']
+];
+
+const faqList = document.getElementById('faqList');
+
+if (faqList) {
+  faqs.forEach(([q, a]) => {
     faqList.insertAdjacentHTML('beforeend', `
       <div class="faq-item reveal">
-        <button class="faq-q" data-i="${i}">${q}<span class="plus">+</span></button>
+        <button class="faq-q">${q}<span class="plus">+</span></button>
         <div class="faq-a"><p>${a}</p></div>
-      </div>`);
+      </div>
+    `);
   });
+
+  // FAQ Accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.parentElement;
       const ans = item.querySelector('.faq-a');
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
-      if(!isOpen){
+
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
         item.classList.add('open');
         ans.style.maxHeight = ans.scrollHeight + 'px';
       }
     });
   });
+}
 
-  // ---------- CONTACT FORM ----------
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
+// ---------- CONTACT FORM ----------
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    document.getElementById('formFieldsWrap').style.display = 'none';
-    document.getElementById('formSuccess').classList.add('show');
-  });
+    const formFieldsWrap = document.getElementById('formFieldsWrap');
+    const formSuccess = document.getElementById('formSuccess');
 
-  // ---------- WHATSAPP FLOAT ----------
-  document.getElementById('waFloat').addEventListener('click', () => {
-    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    if (formFieldsWrap) formFieldsWrap.style.display = 'none';
+    if (formSuccess) formSuccess.classList.add('show');
   });
+}
 
-  // ---------- HEADER SCROLL STATE ----------
-  const headerEl = document.querySelector('header');
+// ---------- WHATSAPP FLOAT ----------
+const waFloat = document.getElementById('waFloat');
+
+if (waFloat) {
+  waFloat.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.open('https://wa.me/19177225695', '_blank');
+  });
+}
+
+// ---------- HEADER SCROLL STATE ----------
+const headerEl = document.querySelector('header');
+
+if (headerEl) {
   window.addEventListener('scroll', () => {
     headerEl.classList.toggle('scrolled', window.scrollY > 20);
   });
+}
 
-  // ---------- STAGGERED SCROLL REVEAL ----------
-  document.querySelectorAll('.grid-3, .portfolio-grid, .grid-pricing, .process-list, .core-services').forEach(parent => {
-    Array.from(parent.children).forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i,6) * 70}ms`;
-    });
+// ---------- STAGGERED SCROLL REVEAL ----------
+document.querySelectorAll('.grid-3, .portfolio-grid, .grid-pricing, .process-list, .core-services').forEach(parent => {
+  Array.from(parent.children).forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
   });
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+});
 
-  // ---------- ANIMATED COUNTERS ----------
-  function animateCount(el){
-    const raw = el.textContent.trim();
-    const match = raw.match(/^([^\d]*)(\d+)(.*)$/);
-    if(!match){ return; }
-    const [, prefix, num, suffix] = match;
-    const target = parseInt(num, 10);
-    const start = performance.now();
-    const duration = 1100;
-    function step(now){
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + Math.round(target * eased) + suffix;
-      if(p < 1) requestAnimationFrame(step);
+// ---------- INTERSECTION OBSERVER FOR REVEAL ----------
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
     }
-    requestAnimationFrame(step);
-  }
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.querySelectorAll('.hero-meta b').forEach(animateCount);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  const heroMetaEl = document.querySelector('.hero-meta');
-  if(heroMetaEl) counterObserver.observe(heroMetaEl);
-
-  // ---------- CARD TILT ----------
-  function addTilt(selector, strength){
-    document.querySelectorAll(selector).forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${-py * strength}deg) rotateY(${px * strength}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-    });
-  }
-  addTilt('.card', 6);
-  addTilt('.pf-card', 5);
-  addTilt('.price-card', 4);
-  addTilt('.signature', 3);
-
-  // ---------- MAGNETIC BUTTONS ----------
-  document.querySelectorAll('.btn-primary').forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const r = btn.getBoundingClientRect();
-      const mx = (e.clientX - r.left - r.width / 2) * 0.25;
-      const my = (e.clientY - r.top - r.height / 2) * 0.35;
-      btn.style.transform = `translate(${mx}px, ${my}px)`;
-    });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ---------- ANIMATED COUNTERS ----------
+function animateCount(el) {
+  const raw = el.textContent.trim();
+  const match = raw.match(/^([^\d]*)(\d+)(.*)$/);
+  if (!match) return;
+
+  const [, prefix, num, suffix] = match;
+  const target = parseInt(num, 10);
+  const start = performance.now();
+  const duration = 1100;
+
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.hero-meta b').forEach(animateCount);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+const heroMetaEl = document.querySelector('.hero-meta');
+if (heroMetaEl) counterObserver.observe(heroMetaEl);
+
+// ---------- CARD TILT ----------
+function addTilt(selector, strength) {
+  document.querySelectorAll(selector).forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${-py * strength}deg) rotateY(${px * strength}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+addTilt('.card', 6);
+addTilt('.pf-card', 5);
+addTilt('.price-card', 4);
+addTilt('.signature', 3);
+
+// ---------- MAGNETIC BUTTONS ----------
+document.querySelectorAll('.btn-primary').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    const mx = (e.clientX - r.left - r.width / 2) * 0.25;
+    const my = (e.clientY - r.top - r.height / 2) * 0.35;
+    btn.style.transform = `translate(${mx}px, ${my}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
 // ---------- SMOOTH ACTIVE NAV ----------
 const navLinks = document.querySelectorAll("header nav a");
 
 window.addEventListener("scroll", () => {
+  let current = "";
+  document.querySelectorAll("section").forEach(section => {
+    const top = section.offsetTop - 120;
+    if (window.scrollY >= top) {
+      current = section.getAttribute("id");
+    }
+  });
 
-    let current = "";
-
-    document.querySelectorAll("section").forEach(section => {
-
-        const top = section.offsetTop - 120;
-
-        if (window.scrollY >= top) {
-            current = section.getAttribute("id");
-        }
-
-    });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-            link.classList.add("active");
-        }
-
-    });
-
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
 });
